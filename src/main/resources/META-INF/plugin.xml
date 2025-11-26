@@ -1,0 +1,86 @@
+<idea-plugin>
+    <id>com.bitrix24.workday</id>
+    <name>Bitrix24 Workday Tracker</name>
+    <vendor email="anton@surnin.su" url="https://github.com/surninanton/bitrix24-jetbrains-plugin">Anton Surnin</vendor>
+
+    <description><![CDATA[
+    <p>Track your work time directly from your IDE with seamless Bitrix24 integration.</p>
+
+    <h3>Features</h3>
+    <ul>
+        <li><strong>One-click time tracking</strong> - Start, pause, and stop your workday with toolbar buttons</li>
+        <li><strong>Real-time timer</strong> - Live work time display in the IDE status bar</li>
+        <li><strong>Pause tracking</strong> - Track break time separately from work time</li>
+        <li><strong>Statistics view</strong> - Click the status bar to see detailed workday statistics</li>
+        <li><strong>Auto-sync</strong> - Automatically synchronizes with Bitrix24 server state</li>
+        <li><strong>REST API integration</strong> - Fully integrated with Bitrix24 Timeman API</li>
+    </ul>
+
+    <h3>Setup</h3>
+    <ol>
+        <li>Open <strong>Settings → Tools → Bitrix24</strong></li>
+        <li>Enter your Bitrix24 webhook URL (format: https://your-portal.bitrix24.com/rest/USER_ID/WEBHOOK_CODE/)</li>
+        <li>Use toolbar buttons to manage your workday</li>
+    </ol>
+
+    <h3>How to get webhook URL</h3>
+    <ol>
+        <li>Log in to your Bitrix24 portal</li>
+        <li>Go to <strong>Settings → Integrations → Incoming webhooks</strong></li>
+        <li>Create a new webhook with <code>timeman</code> permissions</li>
+        <li>Copy the webhook URL and paste it into plugin settings</li>
+    </ol>
+
+    <p>Perfect for developers who want to track their work time without leaving the IDE!</p>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Status Bar Widget -->
+        <statusBarWidgetFactory
+                implementation="com.bitrix24.workday.WorkdayStatusBarWidgetFactory"
+                id="Bitrix24WorkdayTimer"
+                order="first"/>
+
+        <!-- Settings -->
+        <applicationConfigurable
+                parentId="tools"
+                instance="com.bitrix24.workday.Bitrix24SettingsConfigurable"
+                id="com.bitrix24.workday.settings"
+                displayName="Bitrix24"/>
+
+        <!-- Services -->
+        <applicationService
+                serviceImplementation="com.bitrix24.workday.Bitrix24Service"/>
+        <applicationService
+                serviceImplementation="com.bitrix24.workday.WorkdayTimerService"/>
+    </extensions>
+
+    <actions>
+        <action
+                id="com.bitrix24.workday.StartWorkdayAction"
+                class="com.bitrix24.workday.StartWorkdayAction"
+                text="Начать рабочий день"
+                description="Запустить учет времени в Bitrix24"
+                icon="AllIcons.Actions.Execute">
+            <add-to-group group-id="MainToolBar" anchor="last"/>
+        </action>
+        <action
+                id="com.bitrix24.workday.PauseWorkdayAction"
+                class="com.bitrix24.workday.PauseWorkdayAction"
+                text="Пауза"
+                description="Приостановить/возобновить учет времени"
+                icon="AllIcons.Actions.Pause">
+            <add-to-group group-id="MainToolBar" anchor="last"/>
+        </action>
+        <action
+                id="com.bitrix24.workday.StopWorkdayAction"
+                class="com.bitrix24.workday.StopWorkdayAction"
+                text="Завершить рабочий день"
+                description="Остановить учет времени в Bitrix24"
+                icon="AllIcons.Actions.Suspend">
+            <add-to-group group-id="MainToolBar" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
